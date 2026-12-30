@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un ramo para ti</title>
+<meta name="claude:search" content="Un ramo de rosas animado que florece, se mece y deja caer pétalos. Se toca un botón para ver un mensaje. Es un regalo romántico sobre fondo azul noche.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#14213d;--txt:#fff1f3;--btn:#ffd6dd;--ink:#6d0a24;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--txt);font-family:'Dancing Script',cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+h1{font-size:clamp(1.6rem,7vw,2.3rem);margin:8px}
+svg{width:min(94vw,440px);height:56%;overflow:visible}
+button{font:600 1.3rem 'Dancing Script',cursive;background:var(--btn);color:var(--ink);border:0;border-radius:40px;padding:10px 26px;cursor:pointer;z-index:2}
+p{font-size:1.5rem;min-height:4.2em;max-width:22ch;margin:12px;opacity:0;transition:opacity 1.5s}
+p.ver{opacity:1}
+.mece{transform-origin:200px 400px;animation:mece 1.8s ease-in-out infinite alternate}
+.flor{animation:abre 1.8s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box;transform-origin:center}
+.cae{position:fixed;top:-30px;width:14px;height:18px;background:#e0355c;border-radius:80% 0 70% 40%;animation:cae linear infinite;pointer-events:none}
+.cae.cor{background:none;border-radius:0;width:auto;height:auto;color:#ff6f91;font:26px/1 serif}
+@keyframes mece{from{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(0) translateY(-14px)}to{transform:rotate(9deg) translateY(0)}}
+@keyframes abre{from{transform:scale(0) rotate(-120deg)}to{transform:scale(1) rotate(0)}}
+@keyframes cae{to{transform:translate(80px,110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.mece,.flor,.cae{animation:none}.cae{display:none}}
+</style>
+</head>
+<body>
+<h1>Un ramo para mi princesa<br>y mi ingeniera</h1>
+<svg viewBox="0 0 400 450" role="img" aria-label="Ramo de rosas"><g class="mece" id="ramo"></g></svg>
+<button id="b">Toca aquí</button>
+<p id="m">Estas rosas son para ti. Siempre serás la mujer de mi vida, Sara.</p>
+<script>
+const pos=[[200,65],[125,95],[278,95],[78,165],[165,160],[245,165],[322,165],[130,230],[270,230],[200,235]];
+const tonos=[['#a80f35','#d81e4b','#f0557a'],['#c2185b','#e84a80','#ff8fb1']];
+let s='';
+pos.forEach(([x,y])=>s+=`<path d="M${x} ${y}Q${(x+200)/2} 300 ${200+(200-x)*.25} 420" stroke="#3f8f5a" stroke-width="5" fill="none"/>`);
+[[95,240,-40],[305,240,40],[60,200,-70],[340,200,70],[200,135,0]].forEach(([x,y,r])=>s+=`<path d="M0 0C-28-18-24-52 0-70C24-52 28-18 0 0Z" fill="url(#h)" transform="translate(${x} ${y}) rotate(${r})"/><path d="M0 0V-62M0-18L-13-32M0-18L13-32M0-36L-10-49M0-36L10-49" stroke="#8fbf8a" stroke-width="1" fill="none" opacity=".6" transform="translate(${x} ${y}) rotate(${r})"/>`);
+const grad=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+s='<defs>'+grad('h','#14391f','#4c8a55')+grad('r0','#3d0211','#c4123c')+grad('r1','#70001f','#ee3a62')+grad('p0','#7a0a3a','#e75c90')+grad('p1','#a81d55','#ffa3c1')+'</defs>'+s;
+pos.forEach(([x,y],i)=>{
+  const c=tonos[i%3==1?1:0];
+  let f='';
+  const g=i%3==1?'p':'r';
+  [[46,6],[38,5],[30,5],[22,4],[15,3]].forEach(([r,q],n)=>{
+    for(let k=0;k<q;k++){
+      const v=r*(1+.09*Math.sin(i*7+n*3+k*5));
+      f+=`<path d="M0 ${v*.12}C${-v} 0 ${-v*.9} ${-v*1.05} ${-v*.28} ${-v}Q0 ${-v*.85} ${v*.28} ${-v}C${v*.9} ${-v*1.05} ${v} 0 0 ${v*.12}Z" fill="url(#${g}${(n+k)%2})" stroke="${c[2]}" stroke-opacity=".45" stroke-width=".8" transform="rotate(${k*360/q+n*41+i*23})"/>`;
+    }
+  });
+  f+=`<circle r="9" fill="url(#${g}0)"/><path d="M-8 1C-8-10 10-9 8 2C6 10-6 7-4-1C-2-7 6-4 3 2C1 5-2 2 0 0" stroke="${c[2]}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  s+=`<g transform="translate(${x} ${y})"><g class="flor" style="animation-delay:${i*.22}s">${f}</g></g>`;
+});
+s+='<defs>'+grad('k','#9c7350','#e8cba6')+grad('w','#d9c3ae','#fff7ee')+grad('l','#7c0b26','#ec2f5c')+'</defs>';
+// papel kraft de atrás y papel crema del frente
+s+='<path d="M95 262L135 285L160 265L200 290L240 265L268 287L308 260L230 445L170 445Z" fill="url(#k)"/>';
+s+='<path d="M112 285Q160 300 215 355L188 444L170 444Z" fill="url(#w)"/><path d="M290 283Q235 305 180 372L212 444L230 444Z" fill="url(#w)" stroke="#c8ab90"/>';
+// pliegues y borde del papel
+s+='<path d="M112 285L183 440M135 298L190 420M160 310L200 372M290 283L217 440M265 302L212 420M240 320L205 395" stroke="#8a6548" stroke-width="1" opacity=".4" fill="none"/><path d="M112 285Q160 300 215 355M290 283Q235 305 180 372" stroke="#fff" stroke-width="2" fill="none"/>';
+// lazo de raso
+s+='<g fill="url(#l)" stroke="#5e061b"><path d="M197 390Q175 420 158 448L172 443L178 454Q188 420 206 394Z"/><path d="M203 390Q222 422 244 446L229 443L224 455Q214 420 194 394Z"/><path d="M200 388C170 355 135 368 148 392C158 410 185 398 200 388Z"/><path d="M200 388C230 355 265 368 252 392C242 410 215 398 200 388Z"/><rect x="189" y="378" width="22" height="20" rx="7"/></g><path d="M157 388Q170 372 191 385M243 388Q230 372 209 385" stroke="#ff9ab0" stroke-width="2" fill="none"/>';
+ramo.innerHTML=s;
+for(let i=0;i<30;i++){
+  const d=document.createElement('div');
+  d.className='cae';
+  if(i%2){d.classList.add('cor');d.textContent='\u2665';}
+  d.style.left=Math.random()*100+'vw';
+  d.style.animationDuration=6+Math.random()*7+'s';
+  d.style.animationDelay=Math.random()*8+'s';
+  document.body.append(d);
+}
+b.onclick=()=>m.classList.toggle('ver');
+</script>
+</body>
+</html>
